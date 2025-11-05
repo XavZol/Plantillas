@@ -1,24 +1,52 @@
-/*Ejercicio 1:
-Definir una plantilla dentro de un archivo de cabecera llamado intercambio.h Que pueda intercambiar el valor de dos elementos del mismo tipo.*/
+/*Ejercicio 2:
+Definir dos plantillas de funciones dentro de un archivo de cabecera llamado ordenar.h que pueda ordenar tanto ascendentemente como descendentemente un arreglo de N elementos, recuerde que puede utilizar la plantilla intercambiar del ejercicio anterior.
+*/
 #include<iostream>
-#include "Intercambio.h"
-using namespace std;    
+#include "ordenar.h"
+using namespace std;
+
+template <typename T>
+void pedirDatos(T *arreglo, int n) {
+    for(int i=0; i<n; i++) {
+        cout<<"Digite un elemento[ "<<i<<"]: ";
+        cin>>arreglo[i];
+    }
+}
+
+template <typename T>
+void mostrarArreglo(T *arreglo, int n) {
+    for(int i=0; i<n; i++) {
+        cout<<"Elemento[ "<<i<<"]: "<<arreglo[i]<<endl;
+    }
+}
 
 int main(int argc, char** argv) {
-    int dato1,dato2;
-
-    cout<<"Digite el valor de dato1: ";
-    cin>>dato1;
-    cout<<"Diite el valor de dato2: ";
-    cin>>dato2;
-
-    //Intercambiar el valor de las 2 vatiables
-    intercambiar(dato1,dato2);
-
-    cout<<"Los nuevos valores son: "<<endl;
-    cout<<"Dato1 = "<<dato1<<endl;
-    cout<<"Dato2 = "<<dato2<<endl;
+	int nElementos;
+	
+    cout<<"Digite la cantidad de elementos del arreglo: ";
+    cin>>nElementos;
     
+    int *elementos = new int[nElementos];
 
-	return 0;
+    cout<<"\nPidiendo los elementos del arreglo: "<<endl;
+    pedirDatos(elementos, nElementos);
+    
+    //ordenamos los elementos del arrelgo ascendentemente
+    ordenarAscendente(elementos, nElementos);
+    
+	cout<<"\nMostrando ordenado Ascendentemente: "<<endl;
+	
+    mostrarArreglo(elementos, nElementos);
+    
+    //ordenamos los elementos del arreglo descendentemente 
+
+    ordenarDescendente(elementos, nElementos);
+    
+    cout<<"\nMostrando ordenado Descendentemente: "<<endl;
+
+    mostrarArreglo(elementos, nElementos);
+
+    
+    delete [] elementos;
+    return 0;
 }
