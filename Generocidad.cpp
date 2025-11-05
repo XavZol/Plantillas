@@ -1,11 +1,24 @@
+/*Ejercicio 1:
+Definir una plantilla dentro de un archivo de cabecera llamado intercambio.h Que pueda intercambiar el valor de dos elementos del mismo tipo.*/
 #include<iostream>
-#include "Mayor.h"
+#include "Intercambio.h"
 using namespace std;    
 
 int main(int argc, char** argv) {
-    cout<<"El mayor de 2 numeros enteros es: "<<mayor(5,9.45)<<endl;
-    cout<<"El mayor de 2 numeros reales es: "<<mayor(9.61,6.14)<<endl;
-    cout<<"El mayor de 2 caracteres es: "<<mayor('a', 'A')<<endl;
+    int dato1,dato2;
 
-    return 0;
+    cout<<"Digite el valor de dato1: ";
+    cin>>dato1;
+    cout<<"Diite el valor de dato2: ";
+    cin>>dato2;
+
+    //Intercambiar el valor de las 2 vatiables
+    intercambiar(dato1,dato2);
+
+    cout<<"Los nuevos valores son: "<<endl;
+    cout<<"Dato1 = "<<dato1<<endl;
+    cout<<"Dato2 = "<<dato2<<endl;
+    
+
+	return 0;
 }
